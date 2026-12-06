@@ -602,8 +602,8 @@ footer { text-align:center; padding:25px 15px 40px; color:var(--muted); border-t
 </div>
 <div class="register-step" id="step2">
 <div class="form-group"><label for="phone">Phone Number <span>*</span></label><div class="phone-input-wrap"><span class="phone-code" id="phoneCode">--</span><input type="tel" id="phone" placeholder="Enter your phone number" inputmode="numeric" autocomplete="tel-national" required></div></div>
-<div class="form-group"><label for="registerPassword">Password <span>*</span></label><input type="password" id="registerPassword" placeholder="Create password" minlength="8" autocomplete="new-password" required></div>
-<div class="form-group"><label for="confirmPassword">Confirm Password <span>*</span></label><input type="password" id="confirmPassword" placeholder="Confirm password" minlength="8" autocomplete="new-password" required></div>
+<div class="form-group"><label for="registerPassword">Password <span>*</span></label><input type="password" id="registerPassword" placeholder="Create password" minlength="12" autocomplete="new-password" required><small style="display:block;color:#a3a3a3;font-size:.82rem;line-height:1.5;margin-top:7px;">Use at least 12 characters, including an uppercase letter (A–Z), a lowercase letter (a–z), a number (0–9), and a symbol (such as ! @ # $ %).</small></div>
+<div class="form-group"><label for="confirmPassword">Confirm Password <span>*</span></label><input type="password" id="confirmPassword" placeholder="Confirm password" minlength="12" autocomplete="new-password" required></div>
 <div class="register-step-buttons"><button type="button" class="register-back-btn" onclick="prevRegisterStep()">Back</button><button type="submit" class="signin-btn" id="registerSubmitBtn" style="margin:0;">Create Account</button></div>
 </div>
 </form>
@@ -979,7 +979,12 @@ async function handleRegisterSubmit(event) {
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setMessage('registerMessage','Please enter a valid email address.','error'); emailEl.focus(); return; }
   if (!COUNTRY_CODES[countryCodeKey]) { setMessage('registerMessage','Please select your country.','error'); countryEl.focus(); return; }
   if (localPhoneDigits.length < 6 || localPhoneDigits.length > 15) { setMessage('registerMessage','Please enter a valid phone number.','error'); phoneEl.focus(); return; }
-  if (password.length < 8) { setMessage('registerMessage','Your password must contain at least 8 characters.','error'); passwordEl.focus(); return; }
+  if (password.length < 12) { setMessage('registerMessage','Your password must contain at least 12 characters.','error'); passwordEl.focus(); return; }
+  if (!/[A-Z]/.test(password)) { setMessage('registerMessage','Your password must include at least one uppercase letter (A–Z).','error'); passwordEl.focus(); return; }
+  if (!/[a-z]/.test(password)) { setMessage('registerMessage','Your password must include at least one lowercase letter (a–z).','error'); passwordEl.focus(); return; }
+  if (!/[0-9]/.test(password)) { setMessage('registerMessage','Your password must include at least one number (0–9).','error'); passwordEl.focus(); return; }
+  if (!/[^A-Za-z0-9]/.test(password)) { setMessage('registerMessage','Your password must include at least one special character (symbol).','error'); passwordEl.focus(); return; }
+  if (confirm.length < 12) { setMessage('registerMessage','Your password must contain at least 12 characters.','error'); confirmEl.focus(); return; }
   if (password !== confirm) { setMessage('registerMessage','Passwords do not match.','error'); confirmEl.focus(); return; }
 
   const phoneE164 = buildE164(COUNTRY_CODES[countryCodeKey],localPhoneDigits);
