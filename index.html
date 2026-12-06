@@ -597,7 +597,7 @@ footer { text-align:center; padding:25px 15px 40px; color:var(--muted); border-t
 <div class="register-step active" id="step1">
 <div class="form-group"><label for="fullName">Full Name <span>*</span></label><input type="text" id="fullName" placeholder="Enter your full name" autocomplete="name" required></div>
 <div class="form-group"><label for="registerEmail">Email <span>*</span></label><input type="email" id="registerEmail" placeholder="you@example.com" autocomplete="email" required></div>
-<div class="form-group"><label for="country">Country <span>*</span></label><select id="country" class="country-select" required><option value="" disabled selected>Select your country</option><option value="UG">🇺🇬 Uganda (+256)</option><option value="SS">🇸🇸 South Sudan (+211)</option><option value="LR">🇱🇷 Liberia (+231)</option><option value="LS">🇱🇸 Lesotho (+266)</option><option value="SO">🇸🇴 Somalia (+252)</option><option value="SL">🇸🇱 Sierra Leone (+232)</option></select></div>
+<div class="form-group"><label for="country">Country <span>*</span></label><select id="country" class="country-select" required><option value="" disabled selected>Select your country</option><option value="UG">🇺🇬 Uganda (+256)</option><option value="SS">🇸🇸 South Sudan (+211)</option><option value="LR">🇱🇷 Liberia (+231)</option><option value="LS">🇱🇸 Lesotho (+266)</option><option value="SO">🇸🇴 Somalia (+252)</option><option value="SL">🇸🇱 Sierra Leone (+232)</option><option value="ZW">🇿🇼 Zimbabwe (+263)</option><option value="BW">🇧🇼 Botswana (+267)</option><option value="ZM">🇿🇲 Zambia (+260)</option></select></div>
 <div class="register-step-buttons"><button type="button" class="signin-btn" onclick="nextRegisterStep()" style="margin:0;">Continue</button></div>
 </div>
 <div class="register-step" id="step2">
@@ -645,7 +645,7 @@ footer { text-align:center; padding:25px 15px 40px; color:var(--muted); border-t
 <div id="w2" hidden><div class="selected-plan-summary"><strong id="selectedPlanName">Starter Plan</strong><div class="muted" id="selectedPlanDetails">6% · 1 day</div><label for="amount" style="display:block;margin-top:18px;font-size:.75rem">Investment Amount (USD)</label><div class="amount-wrap"><span>$</span><input id="amount" type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter amount" aria-label="Investment amount in USD"></div><div class="amount-limits"><span id="amountMin">Min: $100</span><span id="amountMax">Max: $500</span></div></div><p class="muted" id="calcText">Enter an amount within the selected plan range.</p></div>
 <div id="w3" hidden><h2>Risk Assessment</h2><div class="notice">Forex and cryptocurrency trading involve risk. Review the investment terms carefully before proceeding.</div><label><input type="checkbox" id="risk"> I understand the risks and have reviewed the terms.</label></div>
 <div id="w4" hidden><h2>Choose Payment Method</h2><p class="muted">Select how you will pay for this investment. These are the same payment methods available in the Withdrawal Center.</p>
-<div class="field"><label for="investmentMethod">Payment method</label><select id="investmentMethod"><option value="USDT">USDT</option><option value="MTN Momo">MTN Momo</option><option value="Dahabshiil">Dahabshiil</option><option value="Airtel Money">Airtel Money</option><option value="Mpesa">Mpesa</option></select></div>
+<div class="field"><label for="investmentMethod">Payment method</label><select id="investmentMethod"><option value="USDT">USDT</option><option value="MTN Momo">MTN Momo</option><option value="Dahabshiil">Dahabshiil</option><option value="Airtel Money">Airtel Money</option><option value="Mpesa">Mpesa</option><option value="EcoBank">EcoBank</option><option value="Mukuru">Mukuru</option></select></div>
 <div class="field"><label for="investmentPaymentReference">Payment transaction ID or sender account/phone</label><input id="investmentPaymentReference" type="text" autocomplete="off" placeholder="Enter transaction ID or sender phone number"></div>
 <div class="notice info">Complete your payment using the selected method, then enter the transaction ID or sender account/phone above. Your investment request will remain pending until an administrator verifies it.</div></div>
 <div id="w5" hidden><h2>Confirmation</h2><div id="review" class="notice info">Review your selected plan, amount and payment method.</div><div class="notice">Confirm only after completing your payment. Your request will be sent for administrator review.</div><div id="investmentMessage" class="auth-message" role="status" aria-live="polite"></div></div>
@@ -656,7 +656,7 @@ footer { text-align:center; padding:25px 15px 40px; color:var(--muted); border-t
 <section id="dash-withdraw" class="page">
 <div class="welcome"><h1 class="member-greeting">Welcome back</h1><div class="welcome-dots"><span></span><span></span><span></span></div><h2>Withdrawal Center</h2><p>Request withdrawals from your available balance.</p></div>
 <div class="card"><h2>Request Withdrawal</h2>
-<div class="field"><label for="method">Payment method</label><select id="method" onchange="updateDestination()"><option>USDT</option><option>MTN Momo</option><option>Dahabshiil</option><option>Airtel Money</option><option>M-Pesa</option></select></div>
+<div class="field"><label for="method">Payment method</label><select id="method" onchange="updateDestination()"><option>USDT</option><option>MTN Momo</option><option>Dahabshiil</option><option>Airtel Money</option><option>M-Pesa</option><option>EcoBank</option><option>Mukuru</option></select></div>
 <div class="field"><label for="withdrawAmount">Amount (USD)</label><input id="withdrawAmount" type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Minimum $10" aria-label="Withdrawal amount in USD"></div>
 <div class="muted">Available balance: <strong id="withdrawAvailable">$0.00</strong> · Minimum withdrawal: $10</div>
 <div class="field"><label id="destinationLabel" for="destination">USDT wallet address</label><input id="destination" placeholder="Enter USDT wallet address"></div>
@@ -774,8 +774,8 @@ window.supabaseClient = supabase;
 window.supabaseReady = true;
 window.__authState = { authenticated:false, user:null, profile:null, loading:true };
 
-const COUNTRY_CODES = { UG:'+256', SS:'+211', LR:'+231', LS:'+266', SO:'+252', SL:'+232' };
-const COUNTRY_NAMES = { UG:'Uganda', SS:'South Sudan', LR:'Liberia', LS:'Lesotho', SO:'Somalia', SL:'Sierra Leone' };
+const COUNTRY_CODES = { UG:'+256', SS:'+211', LR:'+231', LS:'+266', SO:'+252', SL:'+232', ZW:'+263', BW:'+267', ZM:'+260' };
+const COUNTRY_NAMES = { UG:'Uganda', SS:'South Sudan', LR:'Liberia', LS:'Lesotho', SO:'Somalia', SL:'Sierra Leone', ZW:'Zimbabwe', BW:'Botswana', ZM:'Zambia' };
 
 function setMessage(id, message, type) {
   const el = document.getElementById(id);
@@ -1241,7 +1241,7 @@ window.submitInvestmentRequest=async function() {
   if(!document.getElementById('risk').checked) {
     setMemberMessage('investmentMessage','Please confirm that you understand the investment risks.','error'); return;
   }
-  if(!['USDT','MTN Momo','Dahabshiil','Airtel Money','Mpesa'].includes(method)) {
+  if(!['USDT','MTN Momo','Dahabshiil','Airtel Money','Mpesa','EcoBank','Mukuru'].includes(method)) {
     setMemberMessage('investmentMessage','Please select a valid payment method.','error'); return;
   }
   if(!paymentReference) {
@@ -1575,7 +1575,7 @@ function wireAuthForms() {
 if (window.__authReady) wireAuthForms();
 else document.addEventListener('supabase-auth-ready',wireAuthForms,{once:true});
 
-const countryCodes = {UG:'+256',SS:'+211',LR:'+231',LS:'+266',SO:'+252',SL:'+232'};
+const countryCodes = {UG:'+256',SS:'+211',LR:'+231',LS:'+266',SO:'+252',SL:'+232',ZW:'+263',BW:'+267',ZM:'+260'};
 const countrySelect = document.getElementById('country');
 const phoneCode = document.getElementById('phoneCode');
 const phoneInput = document.getElementById('phone');
